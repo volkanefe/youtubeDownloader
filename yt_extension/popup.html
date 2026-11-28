@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Media Helper</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      width: 320px;
+      padding: 14px;
+      margin: 0;
+      background: #141414;
+      color: #f3f3f3;
+    }
+    h1 {
+      font-size: 15px;
+      margin: 0 0 10px;
+    }
+    #url-box {
+      font-size: 12px;
+      background: #222;
+      padding: 8px;
+      border-radius: 6px;
+      word-break: break-all;
+      margin-bottom: 12px;
+      color: #bdbdbd;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+    button {
+      flex: 1;
+      padding: 9px 10px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    #btn-mp4 {
+      background: #2563eb;
+      color: #fff;
+    }
+    #btn-mp3 {
+      background: #16a34a;
+      color: #fff;
+    }
+    #status-card {
+      margin-top: 12px;
+      padding: 10px;
+      border-radius: 6px;
+      background: #1d1d1d;
+      border: 1px solid #2e2e2e;
+      font-size: 12px;
+      line-height: 1.45;
+      display: none;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    .badge-bekliyor { background: #374151; color: #e5e7eb; }
+    .badge-isleniyor { background: #1d4ed8; color: #dbeafe; }
+    .badge-tamamlandi { background: #15803d; color: #dcfce7; }
+    .badge-hata { background: #b91c1c; color: #fee2e2; }
+    #status-message {
+      color: #e5e7eb;
+      word-break: break-word;
+    }
+    #status-meta {
+      margin-top: 4px;
+      font-size: 11px;
+      color: #9ca3af;
+    }
+  </style>
+</head>
+<body>
+  <h1>YouTube Medya İstemcisi</h1>
+  <div id="url-box">Sekme kontrol ediliyor...</div>
+
+  <div class="actions">
+    <button id="btn-mp4" disabled>Video (MP4)</button>
+    <button id="btn-mp3" disabled>Ses (MP3)</button>
+  </div>
+
+  <div id="status-card">
+    <span id="status-badge" class="badge badge-bekliyor">BEKLİYOR</span>
+    <div id="status-message"></div>
+    <div id="status-meta"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

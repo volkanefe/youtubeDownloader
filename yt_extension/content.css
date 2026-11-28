@@ -1,0 +1,202 @@
+#yt-media-helper-bar {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #16161a 0%, #1d1d24 100%);
+  border: 1px solid #30303b;
+  color: #f4f4f5;
+  font-family: "YouTube Sans", Roboto, Arial, sans-serif;
+  font-size: 13px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  z-index: 20;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+}
+
+.ytmh-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+}
+
+.ytmh-brand-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ytmh-title {
+  font-weight: 600;
+  color: #e4e4e7;
+}
+
+.ytmh-author {
+  font-family: "Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 13.5px;
+  letter-spacing: 0.7px;
+  background: linear-gradient(90deg, #f5d0fe 0%, #c084fc 48%, #60a5fa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding: 1px 6px;
+  border-left: 1px solid rgba(192, 132, 252, 0.35);
+}
+
+.ytmh-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ytmh-select {
+  background: #27272e;
+  color: #f4f4f5;
+  border: 1px solid #3f3f4a;
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ytmh-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 7px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #ffffff;
+  transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+}
+
+.ytmh-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.ytmh-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ytmh-btn-mp4 {
+  background: #2563eb;
+}
+
+.ytmh-btn-mp3 {
+  background: #16a34a;
+}
+
+.ytmh-btn-cancel {
+  background: #dc2626;
+}
+
+.ytmh-status {
+  width: 100%;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #272730;
+  font-size: 12px;
+}
+
+.ytmh-badge {
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.ytmh-badge-bekliyor { background: #3f3f46; color: #f4f4f5; }
+.ytmh-badge-isleniyor { background: #1d4ed8; color: #dbeafe; }
+.ytmh-badge-tamamlandi { background: #15803d; color: #dcfce7; }
+.ytmh-badge-iptal { background: #b45309; color: #fef3c7; }
+.ytmh-badge-hata { background: #b91c1c; color: #fee2e2; }
+
+.ytmh-msg {
+  color: #d4d4d8;
+  word-break: break-word;
+}
+
+/* Shorts: sağ tarafta dikey, kompakt menü */
+#yt-media-helper-bar.ytmh-shorts {
+  position: fixed;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 118px;
+  max-width: 118px;
+  margin: 0;
+  padding: 8px;
+  border-radius: 12px;
+  background: rgba(20, 20, 26, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  z-index: 9999;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+#yt-media-helper-bar.ytmh-shorts .ytmh-top-row {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+
+#yt-media-helper-bar.ytmh-shorts .ytmh-brand-group {
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#yt-media-helper-bar.ytmh-shorts .ytmh-title {
+  display: none;
+}
+
+#yt-media-helper-bar.ytmh-shorts .ytmh-author {
+  border-left: none;
+  padding: 0;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  text-align: center;
+}
+
+#yt-media-helper-bar.ytmh-shorts .ytmh-controls {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+}
+
+#yt-media-helper-bar.ytmh-shorts .ytmh-select,
+#yt-media-helper-bar.ytmh-shorts .ytmh-btn {
+  width: 100%;
+  text-align: center;
+  padding: 5px 6px;
+  font-size: 11px;
+  box-sizing: border-box;
+}
+
+#yt-media-helper-bar.ytmh-shorts .ytmh-status {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding-top: 6px;
+  margin-top: 2px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 10.5px;
+}
